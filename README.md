@@ -53,21 +53,23 @@ This ROM is the unofficial LineageOS 18.1 port for `rook` (Android 11). It is ex
 
 ## Install with HACS
 
-HACS installs dashboard cards from a **GitHub** custom repository.
+Home Assistant now calls this installer the Marketplace. It is the same custom-repository flow HACS used. The category is **Dashboard** in the UI and `plugin` in `hacs.json` and the HACS backend.
 
-1. HACS → ⋮ → **Custom repositories**.
+1. Open HACS or the Marketplace → ⋮ → **Custom repositories**.
 2. Paste `https://github.com/ntwrkguru/round-media-card`.
-3. Category: **Dashboard** (Lovelace).
+3. Category: **Dashboard** (plugin).
 4. Install **Round Media Card**.
 
-HACS serves the built file as:
+Version `main` installs `dist/round-media-card.js` from the default branch. A release such as `v0.1.0` installs the `round-media-card.js` file attached to that GitHub release. `hacs.json` sets `"filename": "round-media-card.js"`.
+
+Add this dashboard resource (type: JavaScript module):
 
 ```yaml
 url: /hacsfiles/round-media-card/round-media-card.js
 type: module
 ```
 
-`hacs.json` sets `"filename": "round-media-card.js"`. Publish a GitHub release whose asset has that name, or build and commit the file where your HACS version expects it. `npm run build` writes `dist/round-media-card.js`.
+The Marketplace still serves `/hacsfiles/…`. When it adds the resource itself, the URL it writes is `/local/community/round-media-card/round-media-card.js`.
 
 ## Install without HACS
 
