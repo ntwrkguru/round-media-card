@@ -53,10 +53,10 @@ This ROM is the unofficial LineageOS 18.1 port for `rook` (Android 11). It is ex
 
 ## Install with HACS
 
-HACS installs dashboard cards from a **GitHub** custom repository. This project currently lives as a private Origin draft, so HACS cannot see it until the repo is published on GitHub. After that:
+HACS installs dashboard cards from a **GitHub** custom repository.
 
 1. HACS → ⋮ → **Custom repositories**.
-2. Paste the GitHub repository URL.
+2. Paste `https://github.com/ntwrkguru/round-media-card`.
 3. Category: **Dashboard** (Lovelace).
 4. Install **Round Media Card**.
 

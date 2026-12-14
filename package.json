@@ -15,7 +15,7 @@
   "module": "dist/round-media-card.js",
   "repository": {
     "type": "git",
-    "url": "https://origin.cursor.com/git/stephen-steiner/tmp-c1aca2f5756e7bba.git"
+    "url": "https://github.com/ntwrkguru/round-media-card"
   },
   "license": "MIT",
   "dependencies": {
