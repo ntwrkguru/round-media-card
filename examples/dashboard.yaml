@@ -1,0 +1,17 @@
+# Dashboard resource plus a panel view that fills the Echo Spot.
+# In the UI: Settings → Dashboards → Resources → Add resource.
+#   URL:  /hacsfiles/round-media-card/round-media-card.js
+#   Type: JavaScript module
+# Manual copy of dist/round-media-card.js into config/www/round-media-card/:
+#   URL:  /local/round-media-card/round-media-card.js
+
+resources:
+  - url: /hacsfiles/round-media-card/round-media-card.js
+    type: module
+
+views:
+  - title: Spot
+    panel: true
+    cards:
+      - type: custom:round-media-card
+        entity: media_player.echo_spot

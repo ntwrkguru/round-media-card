@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>round-media-card preview</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #050506;
+      }
+      .spot {
+        width: 480px;
+        height: 480px;
+        box-sizing: border-box;
+      }
+      .label {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="spot" id="spot-playing"></div>
+    <div class="spot" id="spot-idle"></div>
+    <script type="module">
+      await import('/dist/round-media-card.js');
+
+      const art =
+        'data:image/svg+xml,' +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5c16c"/><stop offset="0.45" stop-color="#e25b45"/><stop offset="1" stop-color="#2a1b4a"/></linearGradient></defs><rect width="600" height="600" fill="url(#g)"/><circle cx="300" cy="260" r="90" fill="#fff" opacity="0.9"/></svg>',
+        );
+
+      const calls = [];
+      const hassFor = (entityId, state, attributes) => ({
+        states: {
+          [entityId]: {
+            entity_id: entityId,
+            state,
+            attributes,
+          },
+        },
+        callService: (domain, service, data) => {
+          calls.push({ domain, service, data });
+          console.info('callService', domain, service, data);
+          return Promise.resolve();
+        },
+      });
+
+      const playing = document.createElement('round-media-card');
+      playing.hass = hassFor('media_player.echo_spot', 'playing', {
+        friendly_name: 'Echo Spot',
+        media_title: 'Night Owl',
+        media_artist: 'Lane 8',
+        volume_level: 0.42,
+        entity_picture: art,
+      });
+      playing.setConfig({ entity: 'media_player.echo_spot' });
+      document.getElementById('spot-playing').append(playing);
+
+      const idle = document.createElement('round-media-card');
+      idle.hass = hassFor('media_player.kitchen', 'idle', {
+        friendly_name: 'Kitchen',
+        volume_level: 0.2,
+      });
+      idle.setConfig({ entity: 'media_player.kitchen' });
+      document.getElementById('spot-idle').append(idle);
+
+      window.__roundMediaCalls = calls;
+    </script>
+  </body>
+</html>

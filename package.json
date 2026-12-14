@@ -1,0 +1,48 @@
+{
+  "name": "round-media-card",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Round media player Lovelace card for a rooted Amazon Echo Spot (Gen 1)",
+  "keywords": [
+    "home-assistant",
+    "homeassistant",
+    "hass",
+    "lovelace",
+    "custom-cards",
+    "media-player",
+    "echo-spot"
+  ],
+  "module": "dist/round-media-card.js",
+  "repository": {
+    "type": "git",
+    "url": "https://origin.cursor.com/git/stephen-steiner/tmp-c1aca2f5756e7bba.git"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "lit": "3.3.3"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^26.0.0",
+    "@rollup/plugin-node-resolve": "^15.2.0",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-typescript": "^11.1.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.39.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-prettier": "^5.5.5",
+    "prettier": "^3.8.1",
+    "rollup": "^4.20.0",
+    "rollup-plugin-serve": "^1.1.1",
+    "tslib": "^2.6.0",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "start": "rollup -c --watch",
+    "build": "npm run clean && npm run lint && npm run rollup",
+    "clean": "rm -rf dist",
+    "lint": "eslint src",
+    "rollup": "rollup -c"
+  }
+}
